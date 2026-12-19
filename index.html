@@ -1,256 +1,588 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>r57zone - Home</title>
-	<link rel="icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/style.css">
-	<script type="text/javascript">
-		document.addEventListener('DOMContentLoaded', function(){
-		if (navigator.language.toLowerCase() == 'ru-ru' && window.location.href.indexOf('#debug') == -1)
-			document.location = '/ru/index.html';
-		});
-	</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>r57zone</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+	body {
+	  font-family: 'Segoe UI', Tahoma, Verdana, Arial, sans-serif;
+	  font-size: 16px;
+	  color: #363636;
+	  background: #f0f2f5;
+	  line-height: 1.55;
+	  -webkit-font-smoothing: antialiased;
+	}
+
+    a { color: #4078c0; text-decoration: none; }
+    a:hover { color: #3364a4; }
+
+    @keyframes move-background {
+      0%   { background-position: 0% 0%; }
+      50%  { background-position: 100% 0%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    .page {
+      max-width: 900px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 160px rgba(0,0,0,0.20), 0 0 60px rgba(0,0,0,0.12);
+    }
+
+    /* ===== HEADER ===== */
+    #header {
+      background: linear-gradient(-45deg, #E73C7E, #23A6D5);
+      background-size: 300% 300%;
+      animation: move-background 30s linear infinite;
+      color: white;
+      overflow: hidden;
+      position: relative;
+      padding-bottom: 42px;
+    }
+
+    .lang-switch {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      display: flex;
+      gap: 4px;
+      z-index: 10;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .lang-switch button {
+      color: rgba(255,255,255,0.75);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: inherit;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-switch button:hover {
+      background: rgba(255,255,255,0.15);
+      color: white;
+    }
+    .lang-switch button.active {
+      background: rgba(255,255,255,0.28);
+      color: white;
+    }
+
+    .header-content {
+      padding: 40px 32px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .logo-img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 10px 26px rgba(0,0,0,0.22));
+    }
+
+    .header-text { text-align: left; max-width: 480px; }
+    .header-text h1 {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: white;
+      line-height: 1.1;
+      padding-bottom: 10px;
+    }
+    .header-text p { font-size: 16px; line-height: 1.6; opacity: 0.96; }
+
+	.wave {
+	  position: absolute;
+	  bottom: 0;
+	  left: 0;
+	  width: 6400px;
+	  height: 47px;
+	  background: url(/images/wave.png) repeat-x;
+	  opacity: 0.15;
+	  animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+	  will-change: transform;
+	}
+
+	@keyframes wave {
+	  0%   { transform: translateX(0); }
+	  100% { transform: translateX(-1600px); }
+	}
+
+    main { padding: 34px 32px 38px; flex: 1 0 auto; }
+    section { margin-bottom: 36px; }
+    section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    /* ===== КОНТАКТЫ ===== */
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 22px 34px;
+      padding: 4px 0;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+	.contact-icon {
+	  width: 46px;
+	  height: 46px;
+	  display: flex;
+	  align-items: center;
+	  justify-content: center;
+	  border-radius: 13px;
+	  transition: transform 0.15s ease;
+	  will-change: transform;
+	}
+
+	.contact-item:hover .contact-icon {
+	  transform: scale(1.3);
+	}
+
+    .contact-icon svg { width: 24px; height: 24px; fill: currentColor; }
+
+    .ic-github   { background: #f3f4f6; color: #181717; }
+    .ic-telegram { background: #e0f2fe; color: #0088cc; }
+    .ic-discord  { background: #e0e7ff; color: #5865f2; }
+    .ic-x        { background: #f3f4f6; color: #000000; }
+    .ic-vk       { background: #e7eafd; color: #0077ff; }
+    .ic-youtube  { background: #fee2e2; color: #ff0000; }
+
+    .contact-label {
+      font-size: 12px;
+      color: #9ca3af;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .contact-item:hover .contact-label { color: #4078c0; }
+
+    /* ===== ПОДДЕРЖАТЬ ===== */
+	.support {
+	  display: grid;
+	  grid-template-columns: 1fr 1fr;
+	  gap: 12px;
+	  max-width: 560px;
+	  margin: 0 auto;
+	}
+
+	.support-item {
+	  display: flex;
+	  flex-direction: column;
+	  align-items: center;
+	  gap: 8px;
+	}
+
+	.support-label {
+	  font-size: 12px;
+	  color: #9ca3af;
+	  font-weight: 500;
+	  text-align: center;
+	  letter-spacing: 0.3px;
+	  white-space: nowrap;
+	}
+
+	.support-btn {
+	  display: flex;
+	  align-items: center;
+	  justify-content: center;
+	  gap: 10px;
+	  padding: 14px 18px;
+	  border-radius: 14px;
+	  text-decoration: none;
+	  transition: transform 0.2s, box-shadow 0.25s, border-color 0.25s;
+	  border: 1px solid #ebebeb;
+	  background: #ffffff;
+	  color: #363636;
+	  width: 100%;
+	  box-sizing: border-box;
+	}
+	.support-btn:hover {
+	  transform: translateY(-3px);
+	  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+	  border-color: transparent;
+	  color: #363636;
+	}
+
+	.support-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+	.support-btn.dalink svg { fill: #E73C7E; }
+	.support-btn.boosty svg { fill: #f97316; }
+
+	.support-btn .btn-title {
+	  font-size: 15px;
+	  font-weight: 600;
+	  color: #363636;
+	}
+
+    /* ===== СМИ ===== */
+    .media-logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px 24px;
+      padding: 6px 0;
+    }
+    .media-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: inherit;
+      padding: 6px 4px;
+    }
+	.media-item img {
+	  max-height: 40px;
+	  width: auto;
+	  max-width: 140px;
+	  object-fit: contain;
+	  transition: transform 0.3s ease;
+	  will-change: transform;
+	  display: block;
+	}
+
+	.media-item:hover img {
+	  transform: scale(1.3);
+	  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+	}
+
+    .media-domain {
+      font-size: 11px;
+      color: #9ca3af;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .media-item:hover .media-domain { color: #4078c0; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid #ebebeb;
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #9ca3af;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    footer a { color: #6b7280; font-weight: 500; transition: color 0.2s; }
+    footer a:hover { color: #4078c0; }
+    footer .sep { display: inline-block; margin: 0 8px; color: #d1d5db; }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 860px) {
+      body { background: #ffffff; }
+      .page { max-width: 100%; box-shadow: none; }
+    }
+    @media (max-width: 720px) {
+      .header-content {
+        padding: 44px 22px 22px;
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+      }
+      .header-text { text-align: center; }
+      .header-text h1 { font-size: 30px; }
+      .header-text p { font-size: 14px; }
+      .logo-img { width: 88px; height: 88px; }
+      main { padding: 26px 20px 30px; }
+      section { margin-bottom: 28px; }
+      .contacts { gap: 16px 22px; }
+      .contact-icon { width: 40px; height: 40px; border-radius: 11px; }
+      .contact-icon svg { width: 20px; height: 20px; }
+      .contact-label { font-size: 10px; }
+      .support { gap: 10px; }
+      .support-btn { padding: 12px 14px; gap: 10px; }
+      .support-btn svg { width: 18px; height: 18px; }
+      .support-btn .btn-title { font-size: 13px; }
+      .support-btn .btn-sub { font-size: 10px; }
+      .media-logos { gap: 12px 18px; }
+      .media-item img { height: 24px; max-width: 110px; }
+      .media-domain { font-size: 9px; }
+    }
+  </style>
 </head>
-<body>
-    <div id="wrapper">
-		<div id="header">
-			<div id="menu">
-					<a href="/">Home</a>
-					<a href="/projects.html">All projects</a>
-					<a target="_blank" href="https://github.com/r57zone">GitHub</a>
-					<a target="_blank" href="https://discord.gg/TgnvsfFnt3">Discord</a>
-					<a target="_blank" href="https://x.com/r57zone">X</a>
-					<a target="_blank" href="https://youtube.com/@r57zone">YouTube</a>
-					<a href="/contacts.html">Contacts</a>
-			</div>
-			<div id="desc">
-				<div id="logo">
-					<img src="/images/logo.png" />
-				</div>
-				<div id="title">
-					<h1>r57zone</h1>
-					DIY, software, hardware
-				</div>
-			</div>
-			<div class="wave"></div>
+<body id="top">
+
+  <div class="page">
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+      <div class="lang-switch">
+        <button data-lang="en" type="button">EN</button>
+        <button data-lang="ru" type="button">RU</button>
+      </div>
+      <div class="header-content">
+        <img src="/images/logo.png" alt="r57zone" class="logo-img">
+        <div class="header-text">
+          <h1>r57zone</h1>
+          <p data-i18n="description">Programs and tools for Windows, Android, iOS, VR and microcontrollers. Open source and free to use.</p>
+        </div>
+      </div>
+      <div class="wave"></div>
+    </header>
+
+    <main>
+
+      <!-- ===== КОНТАКТЫ ===== -->
+      <section>
+        <h2 class="section-title" data-i18n="contactsTitle">Contacts</h2>
+        <div class="contacts" id="contacts"></div>
+      </section>
+
+	<!-- ===== ПОДДЕРЖАТЬ ===== -->
+	<section>
+	  <h2 class="section-title" data-i18n="supportTitle">Support projects</h2>
+	  <div class="support">
+		<div class="support-item">
+		  <span class="support-label" data-i18n="supportDalinkSub">One-time support</span>
+		  <a class="support-btn dalink" href="https://dalink.to/r57zone" target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+			<span class="btn-title">Dalink</span>
+		  </a>
 		</div>
-		<div id="content">
-			<div id="page">
-				<h2>Popular projects</h2>
-				<div id="items">
-					<a target="_blank" href="https://github.com/r57zone/DualShock4-emulator">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/ds4emulator.png" /></div>
-							<div id="title">DualShock4 emulator</div>
-							<div id="description">DualShock4 emulation with Xbox controller or keyboard and mouse</div>
-						</div>
-					</a>
-				
-					<a target="_blank" href="https://github.com/r57zone/Half-Life-Alyx-novr">
-						<div id="item">
-							<div id="title">Half-Life: Alyx non VR</div>
-							<div id="description">First driver allows to complete game without VR</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/OpenVR-OpenTrack">
-						<div id="item">
-							<div id="title">OpenVR OpenTrack</div>
-							<div id="description">OpenVR driver with OpenTrack support</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/DSAdvance">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/ds4emulator.png" /></div>
-							<div id="title">DSAdvance</div>
-							<div id="description">Advanced Xbox gamepad emulation for Sony DualSense and DualShock 4</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/Firewall-Easy">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/firewalleasy.png" /></div>
-							<div id="title">Firewall Easy</div>
-							<div id="description">Application allows to block internet access to other applications</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/X360Advance">
-						<div id="item">
-							<div id="title">X360Advance</div>
-							<div id="description">Gyroscope for Xbox 360 gamepad, enhanced aiming and steering modes are supported</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/OpenVR-driver-for-DIY">
-						<div id="item">
-							<div id="title">OpenVR driver for DIY</div>
-							<div id="description">OpenVR driver controlled by keyboard buttons</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/EasyNotes">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/easynotes.png" /></div>
-							<div id="title">EasyNotes</div>
-							<div id="description">Notes applications for Windows, iOS and Android, with local P2P sync</div>
-						</div>
-					</a>
-				
-				</div>
-				
-				<h2>Other interesting projects</h2>
-				
-				<div id="items">
-				
-					<a target="_blank" href="https://github.com/litecatalog/LiteCatalog/">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/litecatalog.png" /></div>
-							<div id="title">Lite Catalog</div>
-							<div id="description">Catalog of open-source, free, and useful applications for Windows</div>
-						</div>
-					</a>
-				
-					<a target="_blank" href="https://github.com/r57zone/OpenVR-ArduinoHMD">
-						<div id="item">
-							<div id="title">OpenVR ArduinoHMD</div>
-							<div id="description">OpenVR driver, with Arduino support, allowing to make a VR HMD from an HDMI display</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/EchoBackuper">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/echobackuper.png" /></div>
-							<div id="title">EchoBackuper</div>
-							<div id="description">Application for backups</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/EasyPlaces">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/easyplaces.png" /></div>
-							<div id="title">EasyPlaces</div>
-							<div id="description">Simple navigation apps for Android and Windows, with local P2P sync</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/Home-library">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/homelibrary.png" /></div>
-							<div id="title">Home Library</div>
-							<div id="description">Catalog app for movies, TV shows, games and books</div>
-						</div>
-					</a>
-
-					<a target="_blank" href="https://github.com/r57zone/Zapper-Light-Gun-PC">
-						<div id="item">
-							<div id="title">PC Light Gun</div>
-							<div id="description">Modification for playing with NES emulator FCEUX</div>
-						</div>
-					</a>	
-					
-					<a target="_blank" href="https://github.com/r57zone/XboxExternalPedals">
-						<div id="item">
-							<div id="title">Gamepad external pedals</div>
-							<div id="description">External Arduino pedals for gamepads DualSense, DualShock 4 and others.</div>
-						</div>
-					</a>
-
-					<a target="_blank" href="https://github.com/r57zone/Home-Search">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/homesearch.png" /></div>
-							<div id="title">Home Search</div>
-							<div id="description">Simple local search engine files</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/Podcast-Easy-for-Windows">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/podcasteasy.png" /></div>
-							<div id="title">Podcast Easy</div>
-							<div id="description">Application for downloading podcasts</div>
-						</div>
-					</a>
-
-					<a target="_blank" href="https://github.com/r57zone/ShareFiles">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/sharefiles.png" /></div>
-							<div id="title">ShareFiles</div>
-							<div id="description">Application for sharing files in lan</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/Notification-center">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/notificationcenter.png" /></div>
-							<div id="title">Notification center</div>
-							<div id="description">Alternative notification center for Windows</div>
-						</div>
-					</a>
-
-					<a target="_blank" href="https://github.com/r57zone/Snapshots-for-Windows">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/snapshots.png" /></div>
-							<div id="title">Snapshots</div>
-							<div id="description">Application for creating screenshots</div>
-						</div>
-					</a>
-					
-					<a target="_blank" href="https://github.com/r57zone/UPnP">
-						<div id="item" class="with_icon">
-							<div id="icon"><img src="/icons/upnp.png" /></div>
-							<div id="title">UPnP</div>
-							<div id="description">Application for port forwarding via UPnP</div>
-						</div>
-					</a>
-
-					<a target="_blank" href="https://github.com/r57zone/RSS-checker">
-						<div id="item">
-							<div id="title">RSS Checker</div>
-							<div id="description">Checking RSS feed on new events </div>
-						</div>
-					</a>
-					
-				</div>
-	
-				<div style="text-align:center;"><b>Other projects</b> can be found <a href="/projects.html">here</a>.</div>
-				
-			</div>
-			
-			<div id="media"><div id="title"><h2>Projects in the media</h2></div>
-				<div id="banners">
-					<a class="first" target="_blank" href="https://www.forbes.com/sites/davidthier/2020/04/13/heres-the-first-mod-to-play-half-life-alyx-outside-of-vr/"><img src="/media/forbes.png" /></a>
-					<a target="_blank" href="https://www.pcgamer.com/the-first-mod-that-will-let-you-finish-half-life-alyx-without-vr-is-here/"><img src="/media/pcgamer.png" /></a>
-					<a target="_blank" href="https://thenextweb.com/gaming/2020/04/13/you-can-now-play-half-life-alyx-without-vr-using-this-mod-but-i-wouldnt/"><img src="/media/thenextweb.png" /></a>
-					<a target="_blank" href="https://gamingbolt.com/half-life-alyx-sees-first-mod-to-complete-game-without-vr"><img src="/media/gamingbolt.png" /></a>
-					<a target="_blank" href="https://wccftech.com/half-life-alyx-new-no-vr-mod-converts-all-gameplay-mechanics-to-keyboard-and-mouse-controls/"><img src="/media/wccftech.png" /></a>
-					<a target="_blank" href="https://www.gamespot.com/articles/how-to-play-half-life-alyx-without-a-vr-headset/1100-6475988/"><img src="/media/gamespot.png" /></a>
-					<a target="_blank" href="https://www.techradar.com/news/half-life-alyx-mod-lets-you-play-with-no-vr-headset-heres-how-to-install-it"><img src="/media/techradar.png" /></a>
-					<a target="_blank" href="https://kotaku.com/half-life-alyx-is-now-playable-without-a-vr-headset-1842846683"><img src="/media/kotaku.png" /></a>
-					<a target="_blank" href="https://www.gamesradar.com/half-life-alyx-no-vr-mod-complete-game/"><img src="/media/gamesradar.png" /></a>
-					<a target="_blank" href="https://es.gizmodo.com/ahora-puedes-jugar-half-life-alyx-sin-un-casco-de-real-1842848986"><img src="/media/gizmodo.png" /></a>
-					<a target="_blank" href="https://me.ign.com/ar/half-life-alyx/140939/video/shhd-wl-mwd-kml-ytyh-tjrb-half-life-alyx-bdwn-wq-ftrdy"><img src="/media/ign.png" /></a>
-					<a target="_blank" href="https://rg.ru/2020/04/13/half-life-alyx-polnostiu-adaptirovali-dlia-igry-s-myshiu-i-klaviaturoj.html"><img src="/media/rg.png" /></a>
-					<a target="_blank" href="https://regnum.ru/news/society/2914484.html"><img src="/media/regnum.png" /></a>
-					<a target="_blank" href="https://medialeaks.ru/news/1304mmg-half-life-alyx-pc/"><img src="/media/medialeaks.png" /></a>
-					<a target="_blank" href="https://3dnews.ru/1008242"><img src="/media/3dnews.png" /></a>
-					<a target="_blank" href="https://games.mail.ru/pc/news/2020-04-13/vyshel-pervyj-mod-pozvolyayushij-projti-half-life-alyx-bez-vr-shlema/"><img src="/media/gamesmailru.png" /></a>
-					<a target="_blank" href="https://4pda.ru/2020/04/13/370428/"><img src="/media/4pda.png" /></a>
-					<a target="_blank" href="https://stopgame.ru/newsdata/42631"><img src="/media/stopgame.png" /></a>
-					<a target="_blank" href="https://www.igromania.ru/news/92675/Drayver_dlya_Half-Life_Alyx_pozvolyaet_proyti_igru_bez_VR-shlema.html"><img src="/media/igromania.png" /></a>
-					<a target="_blank" href="https://overclockers.ru/softnews/show/102757/entuziast-sdelal-dlya-half-life-alyx-mod-pozvolyajuschij-polnostju-projti-igru-s-klaviaturoj-i-myshju"><img src="/media/overclockers.png" /></a>
-					<a target="_blank" href="https://www.kommersant.ru/doc/6891989"><img src="/media/kommersant.png" /></a>
-				</div>
-			</div>
-			
+		<div class="support-item">
+		  <span class="support-label" data-i18n="supportBoostySub">Subscription</span>
+		  <a class="support-btn boosty" href="https://boosty.to/r57zone" target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+			<span class="btn-title">Boosty</span>
+		  </a>
 		</div>
-		
-		<div id="footer">
-			<a href="#top">↑ To the top</a><br>r57zone © 2014-2024
-		</div>
-	</div>
+	  </div>
+	</section>
+
+      <!-- ===== СМИ ===== -->
+      <section>
+        <h2 class="section-title" data-i18n="mediaTitle">Featured in media</h2>
+        <div class="media-logos">
+          <a class="media-item" href="https://www.forbes.com/sites/davidthier/2020/04/13/heres-the-first-mod-to-play-half-life-alyx-outside-of-vr/" target="_blank" rel="noopener">
+            <img src="/media/forbes.png" alt="Forbes" loading="lazy">
+            <span class="media-domain">forbes.com</span>
+          </a>
+          <a class="media-item" href="https://www.pcgamer.com/the-first-mod-that-will-let-you-finish-half-life-alyx-without-vr-is-here/" target="_blank" rel="noopener">
+            <img src="/media/pcgamer.png" alt="PC Gamer" loading="lazy">
+            <span class="media-domain">pcgamer.com</span>
+          </a>
+          <a class="media-item" href="https://thenextweb.com/gaming/2020/04/13/you-can-now-play-half-life-alyx-without-vr-using-this-mod-but-i-wouldnt/" target="_blank" rel="noopener">
+            <img src="/media/thenextweb.png" alt="The Next Web" loading="lazy">
+            <span class="media-domain">thenextweb.com</span>
+          </a>
+          <a class="media-item" href="https://gamingbolt.com/half-life-alyx-sees-first-mod-to-complete-game-without-vr" target="_blank" rel="noopener">
+            <img src="/media/gamingbolt.png" alt="GamingBolt" loading="lazy">
+            <span class="media-domain">gamingbolt.com</span>
+          </a>
+          <a class="media-item" href="https://wccftech.com/half-life-alyx-new-no-vr-mod-converts-all-gameplay-mechanics-to-keyboard-and-mouse-controls/" target="_blank" rel="noopener">
+            <img src="/media/wccftech.png" alt="Wccftech" loading="lazy">
+            <span class="media-domain">wccftech.com</span>
+          </a>
+          <a class="media-item" href="https://www.gamespot.com/articles/how-to-play-half-life-alyx-without-a-vr-headset/1100-6475988/" target="_blank" rel="noopener">
+            <img src="/media/gamespot.png" alt="GameSpot" loading="lazy">
+            <span class="media-domain">gamespot.com</span>
+          </a>
+          <a class="media-item" href="https://www.techradar.com/news/half-life-alyx-mod-lets-you-play-with-no-vr-headset-heres-how-to-install-it" target="_blank" rel="noopener">
+            <img src="/media/techradar.png" alt="TechRadar" loading="lazy">
+            <span class="media-domain">techradar.com</span>
+          </a>
+          <a class="media-item" href="https://kotaku.com/half-life-alyx-is-now-playable-without-a-vr-headset-1842846683" target="_blank" rel="noopener">
+            <img src="/media/kotaku.png" alt="Kotaku" loading="lazy">
+            <span class="media-domain">kotaku.com</span>
+          </a>
+          <a class="media-item" href="https://www.gamesradar.com/half-life-alyx-no-vr-mod-complete-game/" target="_blank" rel="noopener">
+            <img src="/media/gamesradar.png" alt="GamesRadar" loading="lazy">
+            <span class="media-domain">gamesradar.com</span>
+          </a>
+          <a class="media-item" href="https://es.gizmodo.com/ahora-puedes-jugar-half-life-alyx-sin-un-casco-de-real-1842848986" target="_blank" rel="noopener">
+            <img src="/media/gizmodo.png" alt="Gizmodo" loading="lazy">
+            <span class="media-domain">gizmodo.com</span>
+          </a>
+          <a class="media-item" href="https://me.ign.com/ar/half-life-alyx/140939/video/shhd-wl-mwd-kml-ytyh-tjrb-half-life-alyx-bdwn-wq-ftrdy" target="_blank" rel="noopener">
+            <img src="/media/ign.png" alt="IGN" loading="lazy">
+            <span class="media-domain">ign.com</span>
+          </a>
+          <a class="media-item" href="https://rg.ru/2020/04/13/half-life-alyx-polnostiu-adaptirovali-dlia-igry-s-myshiu-i-klaviaturoj.html" target="_blank" rel="noopener">
+            <img src="/media/rg.png" alt="RG" loading="lazy">
+            <span class="media-domain">rg.ru</span>
+          </a>
+          <a class="media-item" href="https://regnum.ru/news/society/2914484.html" target="_blank" rel="noopener">
+            <img src="/media/regnum.png" alt="Regnum" loading="lazy">
+            <span class="media-domain">regnum.ru</span>
+          </a>
+          <a class="media-item" href="https://medialeaks.ru/news/1304mmg-half-life-alyx-pc/" target="_blank" rel="noopener">
+            <img src="/media/medialeaks.png" alt="Medialeaks" loading="lazy">
+            <span class="media-domain">medialeaks.ru</span>
+          </a>
+          <a class="media-item" href="https://3dnews.ru/1008242" target="_blank" rel="noopener">
+            <img src="/media/3dnews.png" alt="3DNews" loading="lazy">
+            <span class="media-domain">3dnews.ru</span>
+          </a>
+          <a class="media-item" href="https://games.mail.ru/pc/news/2020-04-13/vyshel-pervyj-mod-pozvolyayushij-projti-half-life-alyx-bez-vr-shlema/" target="_blank" rel="noopener">
+            <img src="/media/gamesmailru.png" alt="Games.Mail.Ru" loading="lazy">
+            <span class="media-domain">games.mail.ru</span>
+          </a>
+          <a class="media-item" href="https://4pda.ru/2020/04/13/370428/" target="_blank" rel="noopener">
+            <img src="/media/4pda.png" alt="4PDA" loading="lazy">
+            <span class="media-domain">4pda.ru</span>
+          </a>
+          <a class="media-item" href="https://stopgame.ru/newsdata/42631" target="_blank" rel="noopener">
+            <img src="/media/stopgame.png" alt="StopGame" loading="lazy">
+            <span class="media-domain">stopgame.ru</span>
+          </a>
+          <a class="media-item" href="https://www.igromania.ru/news/92675/Drayver_dlya_Half-Life_Alyx_pozvolyaet_proyti_igru_bez_VR-shlema.html" target="_blank" rel="noopener">
+            <img src="/media/igromania.png" alt="Игромания" loading="lazy">
+            <span class="media-domain">igromania.ru</span>
+          </a>
+          <a class="media-item" href="https://overclockers.ru/softnews/show/102757/entuziast-sdelal-dlya-half-life-alyx-mod-pozvolyajuschij-polnostju-projti-igru-s-klaviaturoj-i-myshju" target="_blank" rel="noopener">
+            <img src="/media/overclockers.png" alt="Overclockers" loading="lazy">
+            <span class="media-domain">overclockers.ru</span>
+          </a>
+          <a class="media-item" href="https://www.kommersant.ru/doc/6891989" target="_blank" rel="noopener">
+            <img src="/media/kommersant.png" alt="Коммерсантъ" loading="lazy">
+            <span class="media-domain">kommersant.ru</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <span>r57zone © 2014–2026</span>
+      <span class="sep">·</span>
+      <span data-i18n="footerSegments">Software · Hardware · DIY</span>
+      <span class="sep">·</span>
+      <a href="#top" data-i18n="footerTop">↑ Top</a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var ICONS = {
+        github: '<svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+        telegram: '<svg viewBox="0 0 24 24"><path d="M23.91 3.79L20.3 20.84c-.25 1.21-.98 1.5-2 .94l-5.5-4.07-2.66 2.57c-.3.3-.55.56-1.1.56-.72 0-.6-.27-.84-.95L6.3 13.7l-5.45-1.7c-1.18-.35-1.19-1.16.26-1.75l21.26-8.2c.97-.43 1.9.24 1.54 1.74z"/></svg>',
+        x: '<svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>',
+        vk: '<svg viewBox="0 0 24 24"><path d="M12.785 16.241s.288-.032.436-.193c.136-.148.132-.427.132-.427s-.02-1.304.586-1.496c.597-.19 1.363 1.26 2.176 1.817.614.42 1.08.328 1.08.328l2.17-.03s1.135-.071.597-.966c-.044-.073-.314-.662-1.617-1.874-1.363-1.267-1.18-1.098.462-3.363 1.002-1.382 1.402-2.226 1.277-2.587-.119-.344-.855-.253-.855-.253l-2.443.015s-.181-.025-.315.056c-.131.079-.215.261-.215.261s-.386 1.029-.9 1.904c-1.087 1.854-1.522 1.952-1.7 1.837-.413-.267-.31-1.076-.31-1.65 0-1.794.271-2.542-.528-2.736-.265-.065-.46-.107-1.135-.114-.868-.009-1.602.003-2.018.207-.277.136-.49.439-.36.456.161.021.526.099.72.36.25.339.241 1.101.241 1.101s.144 2.121-.336 2.383c-.329.18-.782-.187-1.752-1.865-.497-.86-.873-1.811-.873-1.811s-.072-.178-.201-.273c-.156-.115-.375-.151-.375-.151l-2.322.015s-.348.01-.476.162c-.114.135-.009.416-.009.416s1.818 4.257 3.878 6.401c1.888 1.963 4.032 1.834 4.032 1.834h.97z"/></svg>',
+        youtube: '<svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>',
+        discord: '<svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>'
+      };
+
+      var DATA = {
+        en: {
+          htmlLang: 'en',
+          description: 'Programs and tools for Windows, Android, iOS, VR and microcontrollers. Open source and free to use.',
+          contactsTitle: 'Contacts',
+          supportTitle: 'Support projects',
+          mediaTitle: 'Featured in media',
+          supportDalinkSub: 'One-time support',
+          supportBoostySub: 'Subscription',
+          footerSegments: 'Software · Hardware · DIY',
+          footerTop: '↑ Top',
+          contacts: [
+            { icon: 'github',   href: 'https://github.com/r57zone?tab=repositories', label: 'Projects' },
+            { icon: 'telegram', href: 'https://t.me/r57zone_en',                    label: 'Telegram' },
+            { icon: 'x',        href: 'https://twitter.com/r57zone',                label: 'X' },
+            { icon: 'youtube',  href: 'https://www.youtube.com/@r57zone',           label: 'YouTube' },
+            { icon: 'discord',  href: 'https://discord.gg/TgnvsfFnt3',              label: 'Discord' }
+          ]
+        },
+        ru: {
+          htmlLang: 'ru',
+          description: 'Программы и инструменты для Windows, Android, iOS, VR и микроконтроллеров. Открытый исходный код и бесплатное использование.',
+          contactsTitle: 'Контакты',
+          supportTitle: 'Поддержать проекты',
+          mediaTitle: 'Проекты в СМИ',
+          supportDalinkSub: 'Единоразовая поддержка',
+          supportBoostySub: 'Подписка',
+          footerSegments: 'Программы · Железо · Самоделки',
+          footerTop: '↑ Наверх',
+          contacts: [
+            { icon: 'github',   href: 'https://github.com/r57zone?tab=repositories', label: 'Проекты' },
+            { icon: 'telegram', href: 'https://t.me/r57zone',                        label: 'Телеграм' },
+            { icon: 'vk',       href: 'https://vk.com/r57zone',                      label: 'VK' },
+            { icon: 'youtube',  href: 'https://www.youtube.com/@r57zone',            label: 'YouTube' },
+            { icon: 'discord',  href: 'https://discord.gg/TgnvsfFnt3',              label: 'Discord' }
+          ]
+        }
+      };
+
+      function detectLang() {
+        var stored = null;
+        try { stored = localStorage.getItem('r57lang'); } catch (e) {}
+        if (stored === 'en' || stored === 'ru') return stored;
+        var isRu = navigator.language && navigator.language.toLowerCase().indexOf('ru') === 0;
+        var isDebug = window.location.hash.indexOf('debug') !== -1;
+        return (isRu && !isDebug) ? 'ru' : 'en';
+      }
+
+      function applyLang(lang) {
+        var d = DATA[lang] || DATA.en;
+        document.documentElement.lang = d.htmlLang;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (d[key] != null) el.textContent = d[key];
+        });
+
+        var container = document.getElementById('contacts');
+        container.innerHTML = d.contacts.map(function (c) {
+          return '<a class="contact-item" href="' + c.href + '" target="_blank" rel="noopener">' +
+                 '<span class="contact-icon ic-' + c.icon + '">' + ICONS[c.icon] + '</span>' +
+                 '<span class="contact-label">' + c.label + '</span>' +
+                 '</a>';
+        }).join('');
+
+        document.querySelectorAll('.lang-switch button').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        applyLang(detectLang());
+
+        document.querySelectorAll('.lang-switch button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var newLang = b.getAttribute('data-lang');
+            try { localStorage.setItem('r57lang', newLang); } catch (e) {}
+            applyLang(newLang);
+          });
+        });
+      });
+    })();
+  </script>
+
 </body>
 </html>
